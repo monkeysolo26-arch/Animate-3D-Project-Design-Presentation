@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Animated Design Project</title>
+  <style>
+    /* ปรับสีและฟอนต์ตาม Project Design ของคุณได้ที่นี่ */
+    :root {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-color: #f8fafc;
+      --muted-color: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* แถบเมนูด้านบน */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* ส่วนเปิดตัว (Hero Section) */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+      filter: blur(30px);
+      z-index: -1;
+      animation: floatGlow 6s ease-in-out infinite alternate;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--muted-color);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.2s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+
+    /* ส่วนแสดงผลงาน (Section) */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface-color);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-color);
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: var(--accent-color);
+    }
+
+    .card p {
+      color: var(--muted-color);
+      font-size: 0.95rem;
+    }
+
+    /* คลาสสำหรับ Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatGlow {
+      from {
+        transform: translate(-20px, -15px) scale(1);
+      }
+      to {
+        transform: translate(20px, 15px) scale(1.15);
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted-color);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MY DESIGN</div>
+    <nav>
+      <a href="#home">หน้าแรก</a>
+      <a href="#work">ผลงาน</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-glow"></div>
+      <h1>ชื่อโปรเจกต์ดีไซน์ของคุณ</h1>
+      <p>พื้นที่สำหรับข้อความแนะนำสั้นๆ หรือคำโปรยจากหน้าแรกของงานออกแบบ พร้อมแอนิเมชันเปิดตัวที่ลื่นไหล</p>
+      <a href="#work" class="btn">ดูรายละเอียด</a>
+    </section>
+
+    <section id="work">
+      <h2 class="section-title reveal">ไฮไลต์จากโปรเจกต์</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <h3>Section 01</h3>
+          <p>สามารถใส่รูปภาพจากโฟลเดอร์ <code>images/</code> หรือเนื้อหาตามเลย์เอาต์ที่คุณออกแบบไว้</p>
+        </div>
+        <div class="card reveal">
+          <h3>Section 02</h3>
+          <p>เมื่อเลื่อนหน้าจอลงมา การ์ดแต่ละใบจะค่อยๆ แสดงผลขึ้นมาจากด้านล่างโดยอัตโนมัติ</p>
+        </div>
+        <div class="card reveal">
+          <h3>Section 03</h3>
+          <p>รองรับการปรับแต่งแอนิเมชันเพิ่มเติม เช่น Parallax, GSAP หรือ Lottie ตามดีไซน์จริง</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal" style="text-align: center;">
+      <h2 class="section-title">เริ่มต้นคุยโปรเจกต์</h2>
+      <p style="color: var(--muted-color); margin-bottom: 1.5rem;">
+        ใส่ลิงก์อีเมล โซเชียลมีเดีย หรือฟอร์มติดต่อของคุณในส่วนนี้
+      </p>
+      <a href="mailto:hello@example.com" class="btn">ติดต่อเรา</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 My Design Project
+  </footer>
+
+  <script>
+    // ตรวจจับการเลื่อนหน้าจอเพื่อเล่นแอนิเมชันเมื่อองค์ประกอบเข้าสู่สายตา
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
